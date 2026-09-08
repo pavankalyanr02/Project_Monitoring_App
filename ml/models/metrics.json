@@ -1,0 +1,120 @@
+{
+  "cost": {
+    "selected_model": "random_forest",
+    "metrics": {
+      "logistic": {
+        "accuracy": 0.8023,
+        "precision": 0.6137,
+        "recall": 0.7787,
+        "f1": 0.6864,
+        "roc_auc": 0.8822,
+        "pr_auc": 0.7729,
+        "confusion_matrix": [
+          [
+            753,
+            175
+          ],
+          [
+            79,
+            278
+          ]
+        ]
+      },
+      "random_forest": {
+        "accuracy": 0.8358,
+        "precision": 0.7135,
+        "recall": 0.6835,
+        "f1": 0.6981,
+        "roc_auc": 0.8824,
+        "pr_auc": 0.7816,
+        "confusion_matrix": [
+          [
+            830,
+            98
+          ],
+          [
+            113,
+            244
+          ]
+        ]
+      }
+    },
+    "train_projects": 1304,
+    "test_projects": 435,
+    "features": [
+      "original_cost",
+      "cumulative_expenditure",
+      "expenditure_ratio",
+      "physical_progress",
+      "progress_gap",
+      "absolute_progress_gap",
+      "project_age_months",
+      "months_to_target_completion",
+      "progress_velocity",
+      "expenditure_velocity",
+      "expenditure_ratio_velocity",
+      "state",
+      "agency",
+      "snapshot_month"
+    ]
+  },
+  "time": {
+    "selected_model": "random_forest",
+    "metrics": {
+      "logistic": {
+        "accuracy": 0.8861,
+        "precision": 0.9623,
+        "recall": 0.8905,
+        "f1": 0.925,
+        "roc_auc": 0.9367,
+        "pr_auc": 0.977,
+        "confusion_matrix": [
+          [
+            194,
+            29
+          ],
+          [
+            91,
+            740
+          ]
+        ]
+      },
+      "random_forest": {
+        "accuracy": 0.9051,
+        "precision": 0.9325,
+        "recall": 0.9483,
+        "f1": 0.9403,
+        "roc_auc": 0.9553,
+        "pr_auc": 0.9871,
+        "confusion_matrix": [
+          [
+            166,
+            57
+          ],
+          [
+            43,
+            788
+          ]
+        ]
+      }
+    },
+    "train_projects": 1066,
+    "test_projects": 356,
+    "features": [
+      "original_cost",
+      "cumulative_expenditure",
+      "expenditure_ratio",
+      "physical_progress",
+      "progress_gap",
+      "absolute_progress_gap",
+      "project_age_months",
+      "months_to_target_completion",
+      "progress_velocity",
+      "expenditure_velocity",
+      "expenditure_ratio_velocity",
+      "state",
+      "agency",
+      "snapshot_month"
+    ]
+  }
+}
