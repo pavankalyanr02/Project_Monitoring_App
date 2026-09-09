@@ -1,0 +1,78 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  --font-primary: "DM Sans", sans-serif;
+  --font-heading: "Outfit", sans-serif;
+
+  /* Warm Neutral Theme */
+  --app-background: #f5f3ef;
+  --surface: #ffffff;
+  --surface-muted: #eeebe5;
+
+  --text-primary: #1f2933;
+  --text-secondary: #6b7280;
+
+  --border-color: #e5e1da;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+
+  font-family: var(--font-primary);
+
+  /* Warm neutral background */
+  background: var(--app-background);
+
+  color: var(--text-primary);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Better text selection */
+::selection {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
