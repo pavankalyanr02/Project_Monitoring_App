@@ -6,8 +6,10 @@ import {
   Pencil,
   Trash2,
 } from "lucide-react";
-
 import RiskBadge from "../components/risk/RiskBadge";
+import TeamManagement from "../components/projects/TeamManagement";
+import TaskManagement from "../components/projects/TaskManagement";
+import BudgetManagement from "../components/projects/BudgetManagement";
 import { formatDate } from "../utils/formatters";
 import { useProjects } from "../context/ProjectContext";
 import useAuth from "../hooks/useAuth";
@@ -248,7 +250,22 @@ const ProjectDetails = () => {
         </div>
       </div>
 
-    </div>
+    
+           {/* Team Management */}
+
+      <TeamManagement
+        projectName={project.name}
+      />
+      {/* Task Management */}
+      
+      <div className="mt-6">
+      <BudgetManagement projectName={project.name} />
+      </div>
+
+      <TaskManagement
+         projectName={project.name}
+      />
+      </div>
   );
 };
 

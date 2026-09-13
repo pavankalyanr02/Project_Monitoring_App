@@ -26,12 +26,58 @@ import { formatDate } from "../utils/formatters";
 const Dashboard = () => {
   const { projects } = useProjects();
 
-  /* ---------------- PROGRESS DATA ---------------- */
+ /* ---------------- PROGRESS DATA ---------------- */
 
-  const progressData = projects.map((project) => ({
-    name: project.name.split(" ")[0],
-    progress: project.progress,
-  }));
+/*
+  Group projects by city.
+
+  If multiple projects belong to the same city,
+  they will be combined into one bar and the
+  average progress will be displayed.
+*/
+
+const cityProgressMap = projects.reduce(
+  (accumulator, project) => {
+
+    const city =
+      project.city?.trim() || "Unknown";
+
+    if (!accumulator[city]) {
+
+      accumulator[city] = {
+        totalProgress: 0,
+        projectCount: 0,
+      };
+
+    }
+
+    accumulator[city].totalProgress += Number(
+      project.progress || 0
+    );
+
+    accumulator[city].projectCount += 1;
+
+    return accumulator;
+
+  },
+  {}
+);
+
+
+const progressData = Object.entries(
+  cityProgressMap
+).map(([city, data]) => ({
+
+  name: city,
+
+  progress: Math.round(
+    data.totalProgress /
+    data.projectCount
+  ),
+
+  projectCount: data.projectCount,
+
+}));
 
   /* ---------------- PROJECT STATISTICS ---------------- */
 

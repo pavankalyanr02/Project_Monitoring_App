@@ -1,14 +1,15 @@
 import {
   LayoutDashboard,
   FolderKanban,
+  ListTodo,
   ShieldAlert,
   Bell,
   BarChart3,
   LogOut,
-  Clock3,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
+
 import useAuth from "../../hooks/useAuth";
 
 const Sidebar = () => {
@@ -24,6 +25,11 @@ const Sidebar = () => {
       name: "Projects",
       path: "/projects",
       icon: FolderKanban,
+    },
+    {
+      name: "Task Management",
+      path: "/tasks",
+      icon: ListTodo,
     },
     {
       name: "Risk Analysis",
@@ -46,12 +52,17 @@ const Sidebar = () => {
     <aside className="flex min-h-[calc(100vh-2rem)] w-[210px] shrink-0 flex-col rounded-[26px] bg-[#aeb8c3] px-4 py-6 text-[#26323d] shadow-sm">
 
       {/* Navigation */}
+
       <nav className="flex-1">
 
         {/* Manage Label */}
+
         <p className="mb-4 px-3 text-[10px] font-semibold tracking-[0.14em] text-[#5f6b76]">
+
           MANAGE
+
         </p>
+
 
         <div className="space-y-2">
 
@@ -70,64 +81,37 @@ const Sidebar = () => {
                   }`
                 }
               >
-                <Icon size={18} strokeWidth={2} />
 
-                <span>{item.name}</span>
+                <Icon
+                  size={18}
+                  strokeWidth={2}
+                />
+
+                <span>
+
+                  {item.name}
+
+                </span>
+
               </NavLink>
             );
           })}
 
         </div>
 
-
-        {/* Recent Section */}
-        <div className="mt-10">
-
-          <p className="mb-4 px-3 text-[10px] font-semibold tracking-[0.14em] text-[#5f6b76]">
-            RECENT
-          </p>
-
-          <div className="space-y-2">
-
-            <div className="flex items-center gap-3 rounded-xl px-3 py-2.5">
-
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#91a0ad] text-[10px] font-semibold text-white">
-                PM
-              </div>
-
-              <span className="truncate text-sm text-[#34404a]">
-                Recent Project
-              </span>
-
-            </div>
-
-
-            <div className="flex items-center gap-3 rounded-xl px-3 py-2.5">
-
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#91a0ad] text-[10px] font-semibold text-white">
-                PR
-              </div>
-
-              <span className="truncate text-sm text-[#34404a]">
-                Project Review
-              </span>
-
-            </div>
-
-          </div>
-
-        </div>
-
       </nav>
 
 
+
       {/* Logout */}
+
       <div className="mt-auto border-t border-[#96a3ae] pt-4">
 
         <button
           onClick={logout}
           className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-[#303b45] transition hover:bg-[#bbc5ce]"
         >
+
           <LogOut size={18} />
 
           Logout

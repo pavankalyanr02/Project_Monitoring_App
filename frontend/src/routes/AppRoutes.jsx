@@ -6,100 +6,176 @@ import {
 } from "react-router-dom";
 
 import Login from "../pages/Login";
+
 import Dashboard from "../pages/Dashboard";
+
 import Projects from "../pages/Projects";
+
 import ProjectDetails from "../pages/ProjectDetails";
+
 import AddProject from "../pages/AddProject";
+
 import EditProject from "../pages/EditProject";
-import RiskAnalysis from "../pages/RiskAnalysis";
-import Alerts from "../pages/Alerts";
-import Analytics from "../pages/Analytics";
+
 import Profile from "../pages/Profile";
 
+import RiskAnalysis from "../pages/RiskAnalysis";
+
+import Alerts from "../pages/Alerts";
+
+import Analytics from "../pages/Analytics";
+
+import TaskManagement from "../pages/TaskManagement";
+
 import Layout from "../components/layout/Layout";
+
 import ProtectedRoute from "../components/common/ProtectedRoute";
+
 
 const AppRoutes = () => {
   return (
+
     <BrowserRouter>
+
       <Routes>
 
-        {/* Default Route */}
+
+        {/* ================= DEFAULT ROUTE ================= */}
+
         <Route
           path="/"
-          element={<Navigate to="/dashboard" replace />}
+          element={
+            <Navigate
+              to="/dashboard"
+              replace
+            />
+          }
         />
 
-        {/* Login Route */}
+
+        {/* ================= LOGIN ================= */}
+
         <Route
           path="/login"
           element={<Login />}
         />
 
-        {/* Protected Routes */}
-        <Route element={<ProtectedRoute />}>
-          <Route element={<Layout />}>
 
-            {/* Dashboard */}
+        {/* ================= PROTECTED ROUTES ================= */}
+
+        <Route
+          element={<ProtectedRoute />}
+        >
+
+          <Route
+            element={<Layout />}
+          >
+
+
+            {/* ================= DASHBOARD ================= */}
+
             <Route
               path="/dashboard"
               element={<Dashboard />}
             />
 
-            {/* Projects */}
+
+            {/* ================= PROJECTS ================= */}
+
             <Route
               path="/projects"
               element={<Projects />}
             />
 
-            {/* Add Project */}
+
+            {/* ================= ADD PROJECT ================= */}
+
             <Route
               path="/projects/add"
               element={<AddProject />}
             />
 
-            {/* Edit Project */}
-            <Route
-              path="/projects/:projectId/edit"
-              element={<EditProject />}
-            />
 
-            {/* Project Details */}
+            {/* ================= PROJECT DETAILS ================= */}
+
             <Route
               path="/projects/:projectId"
               element={<ProjectDetails />}
             />
 
-            {/* Risk Analysis */}
+
+            {/* ================= EDIT PROJECT ================= */}
+
+            <Route
+              path="/projects/:projectId/edit"
+              element={<EditProject />}
+            />
+
+
+            {/* ================= TASK MANAGEMENT ================= */}
+
+            <Route
+              path="/tasks"
+              element={<TaskManagement />}
+            />
+
+
+            {/* ================= RISK ANALYSIS ================= */}
+
             <Route
               path="/risk-analysis"
               element={<RiskAnalysis />}
             />
 
-            {/* Alerts */}
+
+            {/* ================= ALERTS ================= */}
+
             <Route
               path="/alerts"
               element={<Alerts />}
             />
 
-            {/* Analytics */}
+
+            {/* ================= ANALYTICS ================= */}
+
             <Route
               path="/analytics"
               element={<Analytics />}
             />
 
-            {/* Profile */}
+
+            {/* ================= PROFILE ================= */}
+
             <Route
               path="/profile"
               element={<Profile />}
             />
 
+
           </Route>
+
         </Route>
 
+
+        {/* ================= UNKNOWN ROUTE ================= */}
+
+        <Route
+          path="*"
+          element={
+            <Navigate
+              to="/dashboard"
+              replace
+            />
+          }
+        />
+
+
       </Routes>
+
     </BrowserRouter>
+
   );
 };
+
 
 export default AppRoutes;
