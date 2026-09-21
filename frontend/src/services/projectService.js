@@ -24,3 +24,13 @@ export const deleteProject = async (id) => {
   const response = await api.delete(`/projects/${id}`);
   return response.data;
 };
+
+export const evaluateProjectRisk = async (id) => {
+  const response = await api.post(`/projects/${id}/evaluate-risk`);
+  return response.data;
+};
+
+export const evaluateAllProjectsRisk = async () => {
+  const response = await api.post("/projects/evaluate-all-risks");
+  return response.data;
+};

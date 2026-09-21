@@ -1,0 +1,87 @@
+================================================================================
+PAIMANA PROJECT MONITORING APPLICATION - COMMANDS TO RUN
+================================================================================
+
+1. PREREQUISITES
+--------------------------------------------------------------------------------
+- PostgreSQL service running on localhost:5432 (User: postgres, Password: Rahul0103)
+- Node.js (v18+) and npm installed
+- Python 3.10+ installed
+
+
+================================================================================
+2. RUN BACKEND (FastAPI + PostgreSQL)
+================================================================================
+Open Terminal 1 (PowerShell or Command Prompt):
+
+# Navigate to backend directory:
+cd c:\Users\Dell\Desktop\TEMPO\Project_Monitoring_App\backend
+
+# (Optional) Install/Verify backend dependencies:
+pip install -r requirements.txt
+
+# (Optional) Run verification tests to verify PostgreSQL connection and endpoints:
+python test_backend.py
+
+# Start the Backend Server (runs on http://localhost:5000):
+python run.py
+
+# Alternative startup command using uvicorn directly:
+# uvicorn app.main:app --host 0.0.0.0 --port 5000 --reload
+
+
+================================================================================
+3. RUN FRONTEND (React + Vite)
+================================================================================
+Open Terminal 2 (PowerShell or Command Prompt):
+
+# Navigate to frontend directory:
+cd c:\Users\Dell\Desktop\TEMPO\Project_Monitoring_App\frontend
+
+# Install frontend dependencies (run once):
+npm install
+
+# Start the frontend development server:
+npm run dev
+
+# Open in your web browser:
+http://localhost:5173
+
+
+================================================================================
+4. DEFAULT LOGIN CREDENTIALS
+================================================================================
+You can sign in with any of these pre-seeded accounts:
+
+- Administrator:
+  Email:    admin@example.com
+  Password: admin123
+  Role:     Admin (Full permissions: Add, Edit, Delete, View)
+
+- Project Manager:
+  Email:    pm@example.com
+  Password: pm123
+  Role:     Project Manager (Add, Edit, View)
+
+- Viewer:
+  Email:    viewer@example.com
+  Password: viewer123
+  Role:     Viewer (Read-only access)
+
+
+================================================================================
+5. ACCESS URLS & PGADMIN DETAILS
+================================================================================
+- Frontend App:             http://localhost:5173
+- Backend API Root:         http://localhost:5000
+- Interactive Swagger Docs: http://localhost:5000/docs
+- ReDoc Documentation:      http://localhost:5000/redoc
+
+- pgAdmin 4 Database Details:
+  Host:     localhost
+  Port:     5432
+  User:     postgres
+  Password: Rahul0103
+  Database: paimana_db
+  Tables:   users, projects, alerts, risks
+================================================================================

@@ -15,6 +15,8 @@ import {
   CircleAlert,
   Info,
   CheckCircle,
+  CheckCircle2,
+  XCircle,
   LogOut,
   Shield,
   Settings,
@@ -323,163 +325,79 @@ const Navbar = () => {
 
 
           {/* Notification Dropdown */}
-
           {showNotifications && (
-
-            <div className="absolute right-0 top-14 z-50 w-96 overflow-hidden rounded-2xl border border-[#d4d9de] bg-[#f7f8f9] shadow-xl">
-
-
+            <div className="absolute right-0 top-14 z-50 w-96 overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-xl shadow-2xl shadow-slate-900/10 transition duration-150">
               {/* Dropdown Header */}
-
-              <div className="flex items-center justify-between border-b border-[#dce1e5] px-5 py-4">
-
+              <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4 bg-slate-50/50">
                 <div>
-
-                  <h3 className="font-semibold text-[#26323d]">
-
+                  <h3 className="font-bold text-slate-800 text-sm">
                     Notifications
-
                   </h3>
-
-
-                  <p className="mt-1 text-xs text-[#71808c]">
-
+                  <p className="mt-0.5 text-xs text-slate-500 font-medium">
                     {unreadAlerts > 0
                       ? `${unreadAlerts} unread notification${
-                          unreadAlerts > 1
-                            ? "s"
-                            : ""
+                          unreadAlerts > 1 ? "s" : ""
                         }`
                       : "You're all caught up!"}
-
                   </p>
-
                 </div>
 
-
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e6ecef]">
-
-                  <Bell
-                    size={18}
-                    className="text-[#526b78]"
-                  />
-
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                  <Bell size={18} />
                 </div>
-
               </div>
-
-
 
               {/* Alerts */}
-
-              <div className="max-h-[380px] overflow-y-auto">
-
-
+              <div className="max-h-[360px] overflow-y-auto divide-y divide-slate-100 bg-white">
                 {recentAlerts.length > 0 ? (
-
                   recentAlerts.map((alert) => (
-
                     <div
                       key={alert.id}
-                      className="flex gap-3 border-b border-[#e0e4e7] px-5 py-4 transition hover:bg-[#eef1f3]"
+                      className="flex gap-3 px-5 py-3.5 transition hover:bg-slate-50/80"
                     >
-
-
-                      <div className="mt-0.5">
-
+                      <div className="mt-0.5 shrink-0">
                         {getAlertIcon(alert.type)}
-
                       </div>
-
-
 
                       <div className="min-w-0 flex-1">
-
-
                         <div className="flex items-start justify-between gap-3">
-
-
-                          <h4 className="text-sm font-semibold text-[#26323d]">
-
+                          <h4 className="text-xs font-bold text-slate-800">
                             {alert.title}
-
                           </h4>
-
-
-                          <span className="mt-1 h-2 w-2 flex-shrink-0 rounded-full bg-[#d86a6a]" />
-
+                          <span className="mt-1 h-2 w-2 flex-shrink-0 rounded-full bg-rose-500" />
                         </div>
 
-
-
-                        <p className="mt-1 text-xs leading-5 text-[#6d7a85]">
-
+                        <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
                           {alert.message}
-
                         </p>
-
-
                       </div>
-
                     </div>
-
                   ))
-
                 ) : (
-
-                  <div className="flex flex-col items-center justify-center px-5 py-12 text-center">
-
-
-                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e7ecef]">
-
-                      <Bell
-                        size={28}
-                        className="text-[#8a98a3]"
-                      />
-
+                  <div className="flex flex-col items-center justify-center px-5 py-10 text-center">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
+                      <Bell size={24} />
                     </div>
-
-
-                    <p className="mt-3 text-sm font-medium text-[#52616d]">
-
+                    <p className="mt-3 text-xs font-bold text-slate-700">
                       No new notifications
-
                     </p>
-
-
-                    <p className="mt-1 text-xs text-[#81909b]">
-
+                    <p className="mt-0.5 text-[11px] text-slate-400">
                       You're all caught up!
-
                     </p>
-
-
                   </div>
-
                 )}
-
               </div>
-
-
 
               {/* View All */}
-
-              <div className="border-t border-[#dce1e5] p-3">
-
+              <div className="border-t border-slate-100 p-3 bg-slate-50/50">
                 <button
                   onClick={handleViewAllAlerts}
-                  className="w-full rounded-xl bg-[#dce5e9] px-4 py-2.5 text-sm font-semibold text-[#40515d] transition hover:bg-[#cfdadf]"
+                  className="w-full rounded-xl bg-violet-50 px-4 py-2 text-xs font-bold text-violet-700 transition hover:bg-violet-100 cursor-pointer"
                 >
-
                   View All Alerts
-
                 </button>
-
               </div>
-
-
             </div>
-
           )}
 
         </div>
@@ -487,264 +405,140 @@ const Navbar = () => {
 
 
         {/* Divider */}
-
-        <div className="h-8 w-px bg-[#d4d9de]" />
-
-
+        <div className="h-8 w-px bg-slate-200" />
 
         {/* Profile Container */}
-
         <div
           ref={profileRef}
           className="relative"
         >
-
-
           {/* Profile Button */}
-
           <button
             onClick={handleProfileClick}
-            className="flex items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-[#e7ebee]"
+            className="flex items-center gap-3 rounded-xl px-2.5 py-1.5 transition hover:bg-slate-100 cursor-pointer"
           >
-
-
             {/* Avatar */}
-
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#526b78] text-white shadow-sm">
-
-              <User size={19} />
-
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-600 font-bold text-white shadow-md shadow-violet-600/20 text-sm">
+              {user?.name ? user.name.charAt(0).toUpperCase() : <User size={18} />}
             </div>
-
-
-
-            {/* User Details */}
 
             <div className="hidden text-left lg:block">
-
-
-              <p className="text-sm font-semibold text-[#26323d]">
-
+              <p className="text-sm font-bold text-slate-800 leading-tight">
                 {user?.name || "Project Manager"}
-
               </p>
-
-
-              <p className="text-xs text-[#71808c]">
-
+              <p className="text-xs font-medium text-slate-500">
                 {user?.role || "Viewer"}
-
               </p>
-
-
             </div>
-
-
 
             <ChevronDown
               size={16}
-              className={`hidden text-[#71808c] transition lg:block ${
-                showProfile
-                  ? "rotate-180"
-                  : ""
+              className={`hidden text-slate-400 transition lg:block ${
+                showProfile ? "rotate-180" : ""
               }`}
             />
-
           </button>
 
-
-
           {/* Profile Dropdown */}
-
           {showProfile && (
-
-            <div className="absolute right-0 top-14 z-50 w-80 overflow-hidden rounded-2xl border border-[#d4d9de] bg-[#f7f8f9] shadow-xl">
-
-
-              {/* User Information */}
-
-              <div className="border-b border-[#dce1e5] p-5">
-
-
-                <div className="flex items-center gap-3">
-
-
-                  {/* Avatar */}
-
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#526b78] text-white">
-
-                    <User size={22} />
-
+            <div className="absolute right-0 top-14 z-50 w-84 overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-xl shadow-2xl shadow-slate-900/10 transition duration-150">
+              {/* User Information Header */}
+              <div className="border-b border-slate-100 bg-gradient-to-br from-slate-50 to-indigo-50/30 p-5">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-600 font-bold text-white shadow-md shadow-violet-600/20 text-lg">
+                    {user?.name ? user.name.charAt(0).toUpperCase() : <User size={22} />}
                   </div>
 
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2">
+                      <p className="truncate text-sm font-bold text-slate-900">
+                        {user?.name || "Project Manager"}
+                      </p>
+                      <span className="flex h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-emerald-100" title="Active Session"></span>
+                    </div>
 
-
-                  <div className="min-w-0">
-
-
-                    <p className="truncate text-sm font-semibold text-[#26323d]">
-
-                      {user?.name ||
-                        "Project Manager"}
-
+                    <p className="truncate text-xs text-slate-500 font-medium mt-0.5">
+                      {user?.email || "No email available"}
                     </p>
-
-
-                    <p className="truncate text-xs text-[#71808c]">
-
-                      {user?.email ||
-                        "No email available"}
-
-                    </p>
-
-
                   </div>
-
-
                 </div>
 
-
-
-                {/* Role */}
-
-                <div className="mt-4 flex items-center gap-2 rounded-xl bg-[#e7ecef] px-3 py-2.5">
-
-
-                  <Shield
-                    size={17}
-                    className="text-[#526b78]"
-                  />
-
-
-                  <div>
-
-
-                    <p className="text-xs text-[#71808c]">
-
-                      Access Role
-
-                    </p>
-
-
-                    <p className="text-sm font-semibold text-[#40515d]">
-
-                      {user?.role || "Viewer"}
-
-                    </p>
-
-
+                {/* Security Clearance & Role Badge */}
+                <div className="mt-4 flex items-center justify-between rounded-xl border border-slate-200/80 bg-white p-3 shadow-xs">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                      <Shield size={16} />
+                    </div>
+                    <div>
+                      <p className="text-[11px] font-medium text-slate-500">System Role</p>
+                      <p className="text-xs font-bold text-slate-800">{user?.role || "Viewer"}</p>
+                    </div>
                   </div>
-
-
+                  <span className={`rounded-md px-2.5 py-1 text-[11px] font-bold tracking-wide uppercase ${
+                    user?.role === "Admin"
+                      ? "bg-violet-100 text-violet-800"
+                      : user?.role === "Project Manager"
+                      ? "bg-blue-100 text-blue-800"
+                      : "bg-slate-100 text-slate-700"
+                  }`}>
+                    {user?.role === "Admin" ? "Full Access" : user?.role === "Project Manager" ? "Manager" : "Read-Only"}
+                  </span>
                 </div>
-
-
               </div>
 
-
-
-              {/* Permissions */}
-
-              <div className="border-b border-[#dce1e5] p-5">
-
-
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#71808c]">
-
-                  Your Access
-
+              {/* Permissions List */}
+              <div className="border-b border-slate-100 p-4 bg-white">
+                <p className="mb-2.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  Your Permissions
                 </p>
-
-
-
-                <div className="space-y-2 text-sm text-[#52616d]">
-
-
-                  <p>
-
-                    {hasPermission(
-                      "view_projects"
-                    )
-                      ? "✓ View Projects"
-                      : "✕ View Projects"}
-
-                  </p>
-
-
-                  <p>
-
-                    {hasPermission(
-                      "add_projects"
-                    )
-                      ? "✓ Add Projects"
-                      : "✕ Add Projects"}
-
-                  </p>
-
-
-                  <p>
-
-                    {hasPermission(
-                      "edit_projects"
-                    )
-                      ? "✓ Edit Projects"
-                      : "✕ Edit Projects"}
-
-                  </p>
-
-
-                  <p>
-
-                    {hasPermission(
-                      "delete_projects"
-                    )
-                      ? "✓ Delete Projects"
-                      : "✕ Delete Projects"}
-
-                  </p>
-
-
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  {[
+                    { id: "view_projects", label: "View Projects" },
+                    { id: "add_projects", label: "Add Projects" },
+                    { id: "edit_projects", label: "Edit Projects" },
+                    { id: "delete_projects", label: "Delete Projects" },
+                  ].map((perm) => {
+                    const granted = hasPermission(perm.id);
+                    return (
+                      <div
+                        key={perm.id}
+                        className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-medium transition ${
+                          granted
+                            ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200/60"
+                            : "bg-slate-50 text-slate-400 ring-1 ring-slate-200/60 opacity-60"
+                        }`}
+                      >
+                        {granted ? (
+                          <CheckCircle2 size={13} className="text-emerald-600 shrink-0" />
+                        ) : (
+                          <XCircle size={13} className="text-slate-400 shrink-0" />
+                        )}
+                        <span className="truncate">{perm.label}</span>
+                      </div>
+                    );
+                  })}
                 </div>
-
-
               </div>
-
-
 
               {/* Actions */}
-
-              <div className="p-3">
-
-
+              <div className="p-2.5 space-y-1 bg-white">
                 <button
                   onClick={handleProfile}
-                  className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-[#52616d] transition hover:bg-[#e8edef]"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-100 cursor-pointer"
                 >
-
-                  <Settings size={18} />
-
+                  <Settings size={16} className="text-slate-500" />
                   Profile Settings
-
                 </button>
-
-
 
                 <button
                   onClick={handleLogout}
-                  className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-[#b85b5b] transition hover:bg-[#f3e5e5]"
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs font-semibold text-rose-600 transition hover:bg-rose-50 cursor-pointer"
                 >
-
-                  <LogOut size={18} />
-
-                  Logout
-
+                  <LogOut size={16} className="text-rose-500" />
+                  Sign Out
                 </button>
-
-
               </div>
-
-
             </div>
-
           )}
 
         </div>

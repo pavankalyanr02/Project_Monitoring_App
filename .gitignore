@@ -1,4 +1,4 @@
-﻿# Environment / Secrets
+# Environment / Secrets
 .env
 .env.*
 !.env.example
@@ -60,5 +60,6 @@ ai/data/documents/
 # Raw PAIMANA source PDFs
 Data/Raw/
 
-# Generated ML artifacts
+# Generated ML artifacts (keep production models for deployment)
 ml/models/*.joblib
+!ml/models/*_production.joblib

@@ -3,6 +3,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { loginUser, logoutUser } from "../services/authService";
 
 export const AuthContext = createContext();
 
@@ -16,27 +17,85 @@ export const AuthProvider = ({ children }) => {
     const savedToken = localStorage.getItem("token");
 
     if (savedUser && savedToken) {
-      setUser(JSON.parse(savedUser));
-      setToken(savedToken);
+      try {
+        const parsed = JSON.parse(savedUser);
+        if (
+          parsed.email === "rahul01032005@gmail.com" ||
+          parsed.email === "admin@example.com"
+        ) {
+          parsed.role = "Admin";
+        }
+        setUser(parsed);
+        setToken(savedToken);
+      } catch (e) {
+        localStorage.removeItem("user");
+        localStorage.removeItem("token");
+      }
     }
   }, []);
 
-  // Login
-  const login = (userData, authToken) => {
-    const userWithRole = {
-      ...userData,
-      role: userData.role || "Viewer",
-    };
+  // Login - Authenticate via Backend API
+  const login = async (emailOrUserData, passwordOrToken) => {
+    // If called with already resolved user object and token (legacy support)
+    if (typeof emailOrUserData === "object" && emailOrUserData !== null) {
+      const email = emailOrUserData.email || "";
+      const isDefaultAdmin =
+        email === "rahul01032005@gmail.com" || email === "admin@example.com";
+      const userWithRole = {
+        ...emailOrUserData,
+        role: isDefaultAdmin
+          ? "Admin"
+          : emailOrUserData.role || "Viewer",
+      };
+      setUser(userWithRole);
+      setToken(passwordOrToken);
+      localStorage.setItem("user", JSON.stringify(userWithRole));
+      localStorage.setItem("token", passwordOrToken);
+      return { success: true, user: userWithRole };
+    }
 
-    setUser(userWithRole);
-    setToken(authToken);
+    // Call Backend API
+    try {
+      const data = await loginUser({
+        email: emailOrUserData,
+        password: passwordOrToken,
+      });
 
-    localStorage.setItem(
-      "user",
-      JSON.stringify(userWithRole)
-    );
+      if (data && data.token && data.user) {
+        const email = data.user.email || "";
+        const isDefaultAdmin =
+          email === "rahul01032005@gmail.com" || email === "admin@example.com";
+        const userWithRole = {
+          ...data.user,
+          role: isDefaultAdmin
+            ? "Admin"
+            : data.user.role || "Viewer",
+        };
 
-    localStorage.setItem("token", authToken);
+        setUser(userWithRole);
+        setToken(data.token);
+
+        localStorage.setItem("user", JSON.stringify(userWithRole));
+        localStorage.setItem("token", data.token);
+
+        return { success: true, user: userWithRole };
+      }
+
+      return {
+        success: false,
+        message: data?.message || "Invalid email or password.",
+      };
+    } catch (error) {
+      const errorMsg =
+        error.response?.data?.detail ||
+        error.message ||
+        "Invalid email or password.";
+
+      return {
+        success: false,
+        message: errorMsg,
+      };
+    }
   };
 
   // Update Profile
@@ -60,9 +119,7 @@ export const AuthProvider = ({ children }) => {
   const logout = () => {
     setUser(null);
     setToken(null);
-
-    localStorage.removeItem("user");
-    localStorage.removeItem("token");
+    logoutUser();
   };
 
   // Permission checker
@@ -70,7 +127,6 @@ export const AuthProvider = ({ children }) => {
     if (!user) return false;
 
     const rolePermissions = {
-
       // ADMIN
       Admin: [
         "view_projects",

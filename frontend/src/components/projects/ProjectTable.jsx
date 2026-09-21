@@ -1,10 +1,27 @@
-import { Eye, MapPin } from "lucide-react";
+import { useState } from "react";
+import { Eye, MapPin, Sparkles, Loader2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { formatDate } from "../../utils/formatters";
 import RiskBadge from "../risk/RiskBadge";
+import { useProjects } from "../../context/ProjectContext";
 
 const ProjectTable = ({ projects = [] }) => {
+  const { evaluateProjectRisk } = useProjects();
+  const [evaluatingId, setEvaluatingId] = useState(null);
+
+  const handleRowEval = async (id) => {
+    if (!evaluateProjectRisk) return;
+    try {
+      setEvaluatingId(id);
+      await evaluateProjectRisk(id);
+    } catch (err) {
+      alert("Failed to evaluate risk: " + (err.response?.data?.detail || err.message));
+    } finally {
+      setEvaluatingId(null);
+    }
+  };
+
   const statusStyles = {
     Active: "bg-emerald-50 text-emerald-700",
     Completed: "bg-blue-50 text-blue-700",
@@ -150,7 +167,22 @@ const ProjectTable = ({ projects = [] }) => {
 
                   {/* Risk */}
                   <td className="px-6 py-5">
-                    <RiskBadge riskLevel={project.riskLevel} />
+                    <div className="flex items-center gap-2">
+                      <RiskBadge riskLevel={project.risk_level || project.riskLevel} />
+                      <button
+                        type="button"
+                        onClick={() => handleRowEval(project.id)}
+                        disabled={evaluatingId === project.id}
+                        title="Evaluate risk with ML model"
+                        className="rounded-lg p-1 text-slate-400 hover:text-violet-600 hover:bg-violet-50 transition cursor-pointer disabled:opacity-50"
+                      >
+                        {evaluatingId === project.id ? (
+                          <Loader2 size={13} className="animate-spin text-violet-600" />
+                        ) : (
+                          <Sparkles size={13} />
+                        )}
+                      </button>
+                    </div>
                   </td>
 
                   {/* Status */}
