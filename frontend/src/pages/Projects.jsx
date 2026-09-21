@@ -17,6 +17,8 @@ import {
   FolderKanban,
   RotateCcw,
   SlidersHorizontal,
+  Sparkles,
+  Loader2,
 } from "lucide-react";
 
 import ProjectCard from "../components/projects/ProjectCard";
@@ -28,8 +30,8 @@ import useAuth from "../hooks/useAuth";
 const PROJECTS_PER_PAGE = 6;
 
 const Projects = () => {
-
   const [view, setView] = useState("grid");
+  const [evaluatingAll, setEvaluatingAll] = useState(false);
 
   const [searchParams] = useSearchParams();
 
@@ -51,9 +53,22 @@ const Projects = () => {
   const [currentPage, setCurrentPage] =
     useState(1);
 
-  const { projects } = useProjects();
+  const { projects, evaluateAllProjectsRisk } = useProjects();
 
   const { hasPermission } = useAuth();
+
+  const handleEvaluateAllRisks = async () => {
+    if (!evaluateAllProjectsRisk) return;
+    try {
+      setEvaluatingAll(true);
+      const res = await evaluateAllProjectsRisk();
+      alert(`ML Risk Assessment complete! Evaluated ${res.evaluated} projects.`);
+    } catch (err) {
+      alert("Failed to evaluate all risks: " + (err.response?.data?.detail || err.message));
+    } finally {
+      setEvaluatingAll(false);
+    }
+  };
 
 
   // Update search whenever Navbar search changes
@@ -402,6 +417,24 @@ const Projects = () => {
 
           </div>
 
+
+          {/* Run ML Risk Assessment on All Projects */}
+          <button
+            type="button"
+            onClick={handleEvaluateAllRisks}
+            disabled={evaluatingAll}
+            title="Evaluate ML risk for all infrastructure projects"
+            className="inline-flex items-center gap-2 rounded-xl border border-violet-200 bg-violet-50 px-3.5 py-2.5 text-sm font-semibold text-violet-700 shadow-2xs transition hover:bg-violet-100 hover:text-violet-900 disabled:opacity-50 cursor-pointer"
+          >
+            {evaluatingAll ? (
+              <Loader2 size={17} className="animate-spin text-violet-600" />
+            ) : (
+              <Sparkles size={17} className="text-violet-600" />
+            )}
+            <span className="hidden sm:inline">
+              {evaluatingAll ? "Evaluating All..." : "Run ML Risk Assessment"}
+            </span>
+          </button>
 
           {/* Add Project */}
 

@@ -1,14 +1,35 @@
+import { useState } from "react";
 import {
   MapPin,
   CalendarDays,
   ArrowUpRight,
+  Sparkles,
+  Loader2,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
 import { formatDate } from "../../utils/formatters";
 import RiskBadge from "../risk/RiskBadge";
+import { useProjects } from "../../context/ProjectContext";
 
 const ProjectCard = ({ project }) => {
+  const { evaluateProjectRisk } = useProjects();
+  const [evaluating, setEvaluating] = useState(false);
+
+  const handleQuickEval = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!evaluateProjectRisk) return;
+    try {
+      setEvaluating(true);
+      await evaluateProjectRisk(project.id);
+    } catch (err) {
+      alert("Failed to evaluate risk: " + (err.response?.data?.detail || err.message));
+    } finally {
+      setEvaluating(false);
+    }
+  };
+
   const statusStyles = {
     Active: "bg-emerald-50 text-emerald-700 ring-emerald-100",
     Completed: "bg-blue-50 text-blue-700 ring-blue-100",
@@ -29,17 +50,33 @@ const ProjectCard = ({ project }) => {
       {/* Header */}
       <div className="flex items-start justify-between gap-4">
 
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <h3 className="truncate text-lg font-semibold text-slate-800">
             {project.name}
           </h3>
 
-          <p className="mt-2 min-h-[40px] text-sm leading-5 text-slate-500">
+          <p className="mt-2 min-h-[40px] text-sm leading-5 text-slate-500 line-clamp-2">
             {project.description}
           </p>
         </div>
 
-        <RiskBadge riskLevel={project.riskLevel} />
+        <div className="flex flex-col items-end gap-1.5 shrink-0">
+          <RiskBadge riskLevel={project.risk_level || project.riskLevel} />
+          <button
+            type="button"
+            onClick={handleQuickEval}
+            disabled={evaluating}
+            title="Evaluate risk with ML model"
+            className="inline-flex items-center gap-1 rounded-md bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-700 transition hover:bg-violet-100 hover:text-violet-900 disabled:opacity-50 cursor-pointer"
+          >
+            {evaluating ? (
+              <Loader2 size={10} className="animate-spin" />
+            ) : (
+              <Sparkles size={10} />
+            )}
+            <span>{evaluating ? "Evaluating..." : "Evaluate ML"}</span>
+          </button>
+        </div>
 
       </div>
 

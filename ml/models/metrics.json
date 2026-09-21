@@ -21,20 +21,20 @@
         ]
       },
       "random_forest": {
-        "accuracy": 0.8358,
-        "precision": 0.7135,
-        "recall": 0.6835,
-        "f1": 0.6981,
-        "roc_auc": 0.8824,
-        "pr_auc": 0.7816,
+        "accuracy": 0.8374,
+        "precision": 0.6968,
+        "recall": 0.7339,
+        "f1": 0.7149,
+        "roc_auc": 0.8845,
+        "pr_auc": 0.7834,
         "confusion_matrix": [
           [
-            830,
-            98
+            814,
+            114
           ],
           [
-            113,
-            244
+            95,
+            262
           ]
         ]
       }
@@ -80,20 +80,20 @@
         ]
       },
       "random_forest": {
-        "accuracy": 0.9051,
-        "precision": 0.9325,
-        "recall": 0.9483,
-        "f1": 0.9403,
-        "roc_auc": 0.9553,
-        "pr_auc": 0.9871,
+        "accuracy": 0.9061,
+        "precision": 0.9442,
+        "recall": 0.9362,
+        "f1": 0.9402,
+        "roc_auc": 0.9525,
+        "pr_auc": 0.9862,
         "confusion_matrix": [
           [
-            166,
-            57
+            177,
+            46
           ],
           [
-            43,
-            788
+            53,
+            778
           ]
         ]
       }
