@@ -9,20 +9,20 @@ class Settings(BaseSettings):
     # App Settings
     APP_NAME: str = "PAIMANA Project Monitoring API"
     APP_VERSION: str = "1.0.0"
-    DEBUG: bool = True
+    DEBUG: bool = False
     HOST: str = "0.0.0.0"
     PORT: int = 5000
 
     # PostgreSQL Database
     POSTGRES_USER: str = "postgres"
-    POSTGRES_PASSWORD: str = "Rahul0103"
+    POSTGRES_PASSWORD: str = ""
     POSTGRES_HOST: str = "localhost"
     POSTGRES_PORT: int = 5432
     POSTGRES_DB: str = "paimana_db"
-    DATABASE_URL: str = "postgresql+psycopg2://postgres:Rahul0103@localhost:5432/paimana_db"
+    DATABASE_URL: str = ""
 
     # JWT Settings
-    SECRET_KEY: str = "paimana_infrastructure_monitoring_super_secret_jwt_key_2026"
+    SECRET_KEY: str = ""
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
 
