@@ -1,13 +1,14 @@
+
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 
 import "leaflet/dist/leaflet.css";
 
-// Fix Leaflet marker icons for Vite/React
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 
+// Fix Leaflet marker icons for Vite/React
 delete L.Icon.Default.prototype._getIconUrl;
 
 L.Icon.Default.mergeOptions({
@@ -20,19 +21,18 @@ const IndiaMap = ({ projects = [] }) => {
   const indiaCenter = [22.5937, 78.9629];
 
   return (
-    <div className="h-[500px] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-      
-      <div className="border-b border-slate-200 px-6 py-5">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-violet-500">
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="border-b border-slate-100 px-6 py-5">
+        <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-700">
           Geographic Monitoring
         </p>
 
-        <h2 className="mt-1 text-lg font-semibold text-slate-800">
+        <h2 className="mt-1 text-lg font-bold text-slate-900">
           Project Locations
         </h2>
 
         <p className="mt-1 text-sm text-slate-500">
-          Monitor projects across India.
+          Monitor project distribution and locations across India.
         </p>
       </div>
 
@@ -57,30 +57,37 @@ const IndiaMap = ({ projects = [] }) => {
               ]}
             >
               <Popup>
-                <div className="min-w-[180px]">
-                  <h3 className="mb-2 font-semibold text-slate-800">
+                <div className="min-w-[190px] space-y-2">
+                  <h3 className="border-b border-slate-100 pb-2 font-bold text-slate-900">
                     {project.name}
                   </h3>
 
-                  <div className="space-y-1 text-sm text-slate-600">
+                  <div className="space-y-1.5 text-sm text-slate-600">
                     <p>
-                      <strong>State:</strong> {project.state}
+                      <strong className="text-slate-800">State:</strong>{" "}
+                      {project.state}
                     </p>
 
                     <p>
-                      <strong>City:</strong> {project.city}
+                      <strong className="text-slate-800">City:</strong>{" "}
+                      {project.city}
                     </p>
 
                     <p>
-                      <strong>Status:</strong> {project.status}
+                      <strong className="text-slate-800">Status:</strong>{" "}
+                      {project.status}
                     </p>
 
                     <p>
-                      <strong>Progress:</strong> {project.progress}%
+                      <strong className="text-slate-800">Progress:</strong>{" "}
+                      <span className="font-semibold text-blue-700">
+                        {project.progress}%
+                      </span>
                     </p>
 
                     <p>
-                      <strong>Risk:</strong> {project.riskLevel}
+                      <strong className="text-slate-800">Risk:</strong>{" "}
+                      {project.riskLevel}
                     </p>
                   </div>
                 </div>

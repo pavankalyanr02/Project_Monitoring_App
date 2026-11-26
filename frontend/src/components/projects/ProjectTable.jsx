@@ -1,5 +1,12 @@
+
 import { useState } from "react";
-import { Eye, MapPin, Sparkles, Loader2 } from "lucide-react";
+import {
+  Eye,
+  MapPin,
+  Sparkles,
+  Loader2,
+} from "lucide-react";
+
 import { Link } from "react-router-dom";
 
 import { formatDate } from "../../utils/formatters";
@@ -12,11 +19,15 @@ const ProjectTable = ({ projects = [] }) => {
 
   const handleRowEval = async (id) => {
     if (!evaluateProjectRisk) return;
+
     try {
       setEvaluatingId(id);
       await evaluateProjectRisk(id);
     } catch (err) {
-      alert("Failed to evaluate risk: " + (err.response?.data?.detail || err.message));
+      alert(
+        "Failed to evaluate risk: " +
+        (err.response?.data?.detail || err.message)
+      );
     } finally {
       setEvaluatingId(null);
     }
@@ -36,11 +47,11 @@ const ProjectTable = ({ projects = [] }) => {
       <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
 
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-500">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-blue-700">
             Project Portfolio
           </p>
 
-          <h2 className="mt-1 text-lg font-semibold text-slate-800">
+          <h2 className="mt-1 text-lg font-bold text-[#172B4D]">
             All Projects
           </h2>
 
@@ -49,45 +60,47 @@ const ProjectTable = ({ projects = [] }) => {
           </p>
         </div>
 
-        <div className="hidden rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-500 sm:block">
+        <div className="hidden rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-600 sm:block">
           {projects.length} Projects
         </div>
 
       </div>
 
+      {/* Table */}
       <div className="overflow-x-auto">
 
         <table className="w-full min-w-[1000px] text-left">
 
-          <thead className="border-b border-slate-100 bg-slate-50/70">
+          {/* Table Head */}
+          <thead className="border-b border-slate-100 bg-slate-50">
 
-            <tr className="text-xs uppercase tracking-wider text-slate-400">
+            <tr className="text-xs uppercase tracking-wider text-slate-500">
 
-              <th className="px-6 py-4 font-semibold">
+              <th className="px-6 py-4 font-bold">
                 Project
               </th>
 
-              <th className="px-6 py-4 font-semibold">
+              <th className="px-6 py-4 font-bold">
                 Location
               </th>
 
-              <th className="px-6 py-4 font-semibold">
+              <th className="px-6 py-4 font-bold">
                 Progress
               </th>
 
-              <th className="px-6 py-4 font-semibold">
+              <th className="px-6 py-4 font-bold">
                 Risk
               </th>
 
-              <th className="px-6 py-4 font-semibold">
+              <th className="px-6 py-4 font-bold">
                 Status
               </th>
 
-              <th className="px-6 py-4 font-semibold">
+              <th className="px-6 py-4 font-bold">
                 Start Date
               </th>
 
-              <th className="px-6 py-4 text-right font-semibold">
+              <th className="px-6 py-4 text-right font-bold">
                 Action
               </th>
 
@@ -95,6 +108,7 @@ const ProjectTable = ({ projects = [] }) => {
 
           </thead>
 
+          {/* Table Body */}
           <tbody className="divide-y divide-slate-100">
 
             {projects.length > 0 ? (
@@ -103,7 +117,7 @@ const ProjectTable = ({ projects = [] }) => {
 
                 <tr
                   key={project.id}
-                  className="transition hover:bg-slate-50/80"
+                  className="transition hover:bg-blue-50/40"
                 >
 
                   {/* Project */}
@@ -111,7 +125,7 @@ const ProjectTable = ({ projects = [] }) => {
 
                     <div className="max-w-xs">
 
-                      <p className="font-semibold text-slate-800">
+                      <p className="font-bold text-[#172B4D]">
                         {project.name}
                       </p>
 
@@ -130,7 +144,7 @@ const ProjectTable = ({ projects = [] }) => {
 
                       <MapPin
                         size={16}
-                        className="text-violet-500"
+                        className="shrink-0 text-blue-600"
                       />
 
                       <span>
@@ -149,7 +163,7 @@ const ProjectTable = ({ projects = [] }) => {
                       <div className="h-2 w-24 overflow-hidden rounded-full bg-slate-100">
 
                         <div
-                          className="h-full rounded-full bg-violet-600"
+                          className="h-full rounded-full bg-blue-600 transition-all duration-500"
                           style={{
                             width: `${project.progress}%`,
                           }}
@@ -157,7 +171,7 @@ const ProjectTable = ({ projects = [] }) => {
 
                       </div>
 
-                      <span className="text-sm font-semibold text-slate-700">
+                      <span className="text-sm font-bold text-slate-700">
                         {project.progress}%
                       </span>
 
@@ -167,22 +181,32 @@ const ProjectTable = ({ projects = [] }) => {
 
                   {/* Risk */}
                   <td className="px-6 py-5">
+
                     <div className="flex items-center gap-2">
-                      <RiskBadge riskLevel={project.risk_level || project.riskLevel} />
+
+                      <RiskBadge
+                        riskLevel={project.risk_level || project.riskLevel}
+                      />
+
                       <button
                         type="button"
                         onClick={() => handleRowEval(project.id)}
                         disabled={evaluatingId === project.id}
                         title="Evaluate risk with ML model"
-                        className="rounded-lg p-1 text-slate-400 hover:text-violet-600 hover:bg-violet-50 transition cursor-pointer disabled:opacity-50"
+                        className="cursor-pointer rounded-lg p-1.5 text-slate-400 transition hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {evaluatingId === project.id ? (
-                          <Loader2 size={13} className="animate-spin text-violet-600" />
+                          <Loader2
+                            size={13}
+                            className="animate-spin text-blue-600"
+                          />
                         ) : (
                           <Sparkles size={13} />
                         )}
                       </button>
+
                     </div>
+
                   </td>
 
                   {/* Status */}
@@ -209,10 +233,9 @@ const ProjectTable = ({ projects = [] }) => {
 
                     <Link
                       to={`/projects/${project.id}`}
-                      className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-violet-600 transition hover:bg-violet-50"
+                      className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 hover:text-blue-900"
                     >
                       <Eye size={16} />
-
                       View
                     </Link>
 
@@ -225,22 +248,18 @@ const ProjectTable = ({ projects = [] }) => {
             ) : (
 
               <tr>
-
                 <td
                   colSpan="7"
                   className="px-6 py-14 text-center"
                 >
-
-                  <p className="font-medium text-slate-600">
+                  <p className="font-semibold text-[#172B4D]">
                     No projects available
                   </p>
 
                   <p className="mt-1 text-sm text-slate-400">
                     Projects will appear here once they are added.
                   </p>
-
                 </td>
-
               </tr>
 
             )}

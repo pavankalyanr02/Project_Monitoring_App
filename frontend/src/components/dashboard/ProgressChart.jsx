@@ -1,3 +1,4 @@
+
 import {
   BarChart,
   Bar,
@@ -9,31 +10,38 @@ import {
 } from "recharts";
 
 const ProgressChart = ({ data = [] }) => {
+  const CustomTooltip = ({ active, payload, label }) => {
+    if (!active || !payload || !payload.length) return null;
+
+    return (
+      <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-lg">
+        <p className="mb-1 text-sm font-semibold text-slate-800">
+          {label}
+        </p>
+
+        <p className="text-sm font-semibold text-blue-700">
+          Progress: {payload[0].value}%
+        </p>
+      </div>
+    );
+  };
+
   return (
-    <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
 
       {/* Card Header */}
-      <div className="flex items-center justify-between border-b border-slate-200 px-6 py-5">
+      <div className="border-b border-slate-100 px-6 py-5">
+        <h2 className="text-base font-bold text-slate-900">
+          Project Progress
+        </h2>
 
-        <div>
-          <h2 className="text-base font-semibold text-slate-900">
-            Project Progress
-          </h2>
-
-          <p className="mt-1 text-sm text-slate-500">
-            Progress comparison across all projects.
-          </p>
-        </div>
-
-        <div className="rounded-md bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700">
-          
-        </div>
-
+        <p className="mt-1 text-sm text-slate-500">
+          Progress comparison across all projects.
+        </p>
       </div>
 
       {/* Chart */}
       <div className="h-[320px] px-4 py-5">
-
         <ResponsiveContainer width="100%" height="100%">
           <BarChart
             data={data}
@@ -41,10 +49,9 @@ const ProgressChart = ({ data = [] }) => {
               top: 10,
               right: 20,
               left: 0,
-              bottom: 0,
+              bottom: 5,
             }}
           >
-
             <CartesianGrid
               vertical={false}
               stroke="#e2e8f0"
@@ -59,41 +66,38 @@ const ProgressChart = ({ data = [] }) => {
                 fontSize: 12,
                 fill: "#64748b",
               }}
+              tickMargin={10}
             />
 
             <YAxis
               domain={[0, 100]}
+              ticks={[0, 20, 40, 60, 80, 100]}
               axisLine={false}
               tickLine={false}
               tick={{
                 fontSize: 12,
                 fill: "#64748b",
               }}
+              tickFormatter={(value) => `${value}%`}
             />
 
             <Tooltip
+              content={<CustomTooltip />}
               cursor={{
-                fill: "#f8fafc",
-              }}
-              contentStyle={{
-                borderRadius: "6px",
-                border: "1px solid #e2e8f0",
-                boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
+                fill: "#f1f5f9",
               }}
             />
 
             <Bar
               dataKey="progress"
+              name="Progress"
               fill="#2563eb"
-              radius={[4, 4, 0, 0]}
-              maxBarSize={60}
+              radius={[5, 5, 0, 0]}
+              maxBarSize={55}
             />
-
           </BarChart>
         </ResponsiveContainer>
-
       </div>
-
     </div>
   );
 };
